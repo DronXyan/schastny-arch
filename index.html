@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schastnyy Architects | Архитектурное бюро</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@100;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-box">СА</div>
+            <div class="logo-text">Студия Архитектуры и дизайна</div>
+        </a>
+        <div class="nav-links">
+            <a href="about.html">О бюро</a>
+            <a href="services.html">Услуги</a>
+            <a href="#work">Проекты</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-video-container">
+            <video id="hero-video" muted playsinline autoplay preload="auto">
+                <source src="assets/video/1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <h1>Архитектура<br>без границ</h1>
+            <p>Счастный Андрей</p>
+        </div>
+    </header>
+
+    <section class="manifesto-section">
+        <div class="manifesto-container">
+            <p class="manifesto-text">
+                Для нас архитектура — это не только форма. Это пространство, паузы и ритм, которые определяют, как человек ощущает место и взаимодействует с ним. Каждый проект мы начинаем с детального изучения контекста, задач и людей, для которых он создаётся.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects" id="work"></section>
+
+    <section id="case-study" class="case-section">
+        <div class="case-header">
+            <h2>Процесс проектирования</h2>
+            <div class="case-meta">
+                <div class="meta-item"><span>Локация</span>International</div>
+                <div class="meta-item"><span>Метод</span>BIM Modeling</div>
+                <div class="meta-item"><span>Эстетика</span>Minimalism</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-left">
+            <div class="footer-big-text">Let's build<br>together.</div>
+            <p class="footer-copyright">© 2025-2026 Контент охраняется законодательством об авторском праве</p>
+        </div>
+        <div class="footer-contact">
+            <p><a href="mailto:arch.schastny@gmail.com">arch.schastny@gmail.com</a></p>
+            <p><a href="tel:+79857533771">+7 (985) 753-37-71</a></p>
+            <div class="footer-socials">
+                <!-- ВКонтакте -->
+                <a href="https://vk.ru/s.architects" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                    </svg>
+                </a>
+
+                <!-- Rutube -->
+                <a href="https://rutube.ru/channel/25024615/" target="_blank" rel="noopener noreferrer" aria-label="Rutube" title="Rutube">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5 4h8.2c3.1 0 5.3 1.8 5.3 4.7 0 2.3-1.4 3.9-3.5 4.4l3.9 6.9h-3.4l-3.4-6.4H8.1V20H5V4zm3.1 2.7v4.3h4.8c1.5 0 2.5-.8 2.5-2.1 0-1.4-1-2.2-2.5-2.2H8.1z"/>
+                        <circle cx="19.5" cy="5.5" r="2"/>
+                    </svg>
+                </a>
+
+                <!-- Яндекс Дзен -->
+                <a href="https://dzen.ru/id/654e0bedcace6c26d50ee8d9" target="_blank" rel="noopener noreferrer" aria-label="Яндекс Дзен" title="Яндекс Дзен">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1C12 8.8 15.2 12 23 12C15.2 12 12 15.2 12 23C12 15.2 8.8 12 1 12C8.8 12 12 8.8 12 1Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="gallery-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <button class="modal-prev" aria-label="Предыдущее фото">❮</button>
+        <div class="modal-content">
+            <img id="modal-img" src="" alt="Фото проекта">
+            <div class="modal-caption">
+                <h3 id="modal-title"></h3>
+                <span id="modal-counter"></span>
+            </div>
+        </div>
+        <button class="modal-next" aria-label="Следующее фото">❯</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

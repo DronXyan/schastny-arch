@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О бюро | Schastnyy Architects</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@100;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="subpage">
+
+    <!-- Навигация -->
+    <nav id="navbar" class="scrolled">
+        <a href="index.html" class="logo">
+            <div class="logo-box">СА</div>
+            <div class="logo-text">Студия Архитектуры и дизайна</div>
+        </a>
+        <div class="nav-links">       
+            <a href="about.html">О бюро</a>
+            <a href="services.html">Услуги</a>
+            <a href="index.html#work">Проекты</a>
+            <a href="index.html#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Раздел О БЮРО и КОМАНДА -->
+    <section class="team-page">
+        <div class="team-header">
+            <h1>О бюро & Команда</h1>
+            <p class="team-lead">Мы объединяем архитектурную точность, BIM-проектирование и чистый минимализм. Нажмите на фотографию специалиста, чтобы ознакомиться с его опытом и ключевыми проектами.</p>
+        </div>
+
+        <!-- Сюда автоматически подгрузятся карточки из папок assets/img/team/member-1, member-2... -->
+        <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <footer id="contact">
+                <div class="footer-contact">
+            <p><a href="mailto:arch.schastny@gmail.com">arch.schastny@gmail.com</a></p>
+            <p><a href="tel:+79857533771">+7 (985) 753-37-71</a></p>
+            <div class="footer-socials">
+                <!-- ВКонтакте -->
+                <a href="https://vk.ru/s.architects" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                    </svg>
+                </a>
+
+                <!-- Rutube -->
+                <a href="https://rutube.ru/channel/25024615/" target="_blank" rel="noopener noreferrer" aria-label="Rutube" title="Rutube">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5 4h8.2c3.1 0 5.3 1.8 5.3 4.7 0 2.3-1.4 3.9-3.5 4.4l3.9 6.9h-3.4l-3.4-6.4H8.1V20H5V4zm3.1 2.7v4.3h4.8c1.5 0 2.5-.8 2.5-2.1 0-1.4-1-2.2-2.5-2.2H8.1z"/>
+                        <circle cx="19.5" cy="5.5" r="2"/>
+                    </svg>
+                </a>
+
+                <!-- Яндекс Дзен -->
+                <a href="https://dzen.ru/id/654e0bedcace6c26d50ee8d9" target="_blank" rel="noopener noreferrer" aria-label="Яндекс Дзен" title="Яндекс Дзен">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1C12 8.8 15.2 12 23 12C15.2 12 12 15.2 12 23C12 15.2 8.8 12 1 12C8.8 12 12 8.8 12 1Z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ОПЫТОМ РАБОТЫ -->
+    <div id="team-modal" class="modal">
+        <span class="modal-close" id="team-modal-close">&times;</span>
+        <div class="team-modal-card">
+            <div class="team-modal-img">
+                <img id="tm-photo" src="" alt="">
+            </div>
+            <div class="team-modal-text">
+                <span class="tm-label">Опыт и компетенции</span>
+                <h2 id="tm-name"></h2>
+                <h4 id="tm-role"></h4>
+                <div class="tm-divider"></div>
+                <p id="tm-experience"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const teamGrid = document.getElementById('team-grid');
+        const teamModal = document.getElementById('team-modal');
+        const closeBtn = document.getElementById('team-modal-close');
+        const tmPhoto = document.getElementById('tm-photo');
+        const tmName = document.getElementById('tm-name');
+        const tmRole = document.getElementById('tm-role');
+        const tmExperience = document.getElementById('tm-experience');
+
+        function checkImg(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(url);
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
+
+        function loadMemberInfo(folder, index) {
+            return new Promise((resolve) => {
+                window.MEMBER_INFO = null;
+                const script = document.createElement('script');
+                script.src = `${folder}/info.js`;
+
+                script.onload = () => {
+                    const data = window.MEMBER_INFO || {};
+                    resolve({
+                        name: data.name || `Специалист ${index}`,
+                        role: data.role || 'Архитектор',
+                        experience: data.experience || 'Подробная информация об опыте работы скоро появится.'
+                    });
+                    script.remove();
+                };
+
+                script.onerror = () => {
+                    resolve({
+                        name: `Специалист ${index}`,
+                        role: 'Архитектор',
+                        experience: 'Подробная информация об опыте работы скоро появится.'
+                    });
+                    script.remove();
+                };
+
+                document.body.appendChild(script);
+            });
+        }
+
+        // Сканирование папок member-1 ... member-30
+        if (teamGrid) {
+            for (let i = 1; i <= 30; i++) {
+                const folder = `assets/img/team/member-${i}`;
+                const photo = await checkImg(`${folder}/1.jpg`) 
+                           || await checkImg(`${folder}/1.png`) 
+                           || await checkImg(`${folder}/1.webp`)
+                           || await checkImg(`${folder}/1.jpeg`);
+
+                if (!photo) continue;
+
+                const info = await loadMemberInfo(folder, i);
+
+                const card = document.createElement('div');
+                card.className = 'team-card';
+                card.innerHTML = `
+                    <div class="team-photo-wrapper">
+                        <img src="${photo}" alt="${info.name}" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3>${info.name}</h3>
+                        <p>${info.role}</p>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    tmPhoto.src = photo;
+                    tmPhoto.alt = info.name;
+                    tmName.textContent = info.name;
+                    tmRole.textContent = info.role;
+                    tmExperience.textContent = info.experience;
+
+                    teamModal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+
+                teamGrid.appendChild(card);
+            }
+        }
+
+        function closeTeamModal() {
+            teamModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        closeBtn.addEventListener('click', closeTeamModal);
+        teamModal.addEventListener('click', (e) => {
+            if (e.target === teamModal) closeTeamModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && teamModal.classList.contains('open')) {
+                closeTeamModal();
+            }
+        });
+    });
+    </script>
+</body>
+</html>
